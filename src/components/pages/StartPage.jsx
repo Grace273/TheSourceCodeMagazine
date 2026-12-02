@@ -53,11 +53,18 @@ function HeroSlideshow({ images, title, subheading }) {
 }
 
 export function ArticleCard({ article }) {
+  const [imageFailed, setImageFailed] = useState(false);
+  const showLogo = !article.image || imageFailed;
+
   return (
     <article className="min-w-0">
       <a className="block full-height overflow-hidden rounded-card border-subtle bg-dark card-hover" href={article.url} target="_blank" rel="noopener noreferrer">
         <div className="aspect-video bg-surface overflow-hidden">
-          <img src={article.image} alt="" className="full-size object-cover" loading="lazy" decoding="async" />
+          {showLogo ? (
+            <img src={logoImg} alt="" className="full-size article-logo" loading="lazy" decoding="async" />
+          ) : (
+            <img src={article.image} alt="" className="full-size object-cover" loading="lazy" decoding="async" onError={() => setImageFailed(true)} />
+          )}
         </div>
         <div className="p-card">
           <h3 className="m-0 text-card font-medium leading-snug">{article.title}</h3>

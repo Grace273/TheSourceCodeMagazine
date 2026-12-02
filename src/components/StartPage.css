@@ -41,6 +41,7 @@ body { margin: 0; }
 .cs-magazine .min-section { min-height: 65vh; min-height: 65svh; }
 .cs-magazine .overflow-hidden { overflow: hidden; }
 .cs-magazine .object-cover { object-fit: cover; }
+.cs-magazine .article-logo { object-fit: contain; padding: 2rem; }
 .cs-magazine .aspect-video { aspect-ratio: 16 / 10; }
 .cs-magazine .text-center { text-align: center; }
 .cs-magazine .text-hero { font-size: clamp(3.25rem, 9vw, 8rem); line-height: 1.02; overflow-wrap: anywhere; }

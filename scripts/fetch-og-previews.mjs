@@ -17,7 +17,10 @@ async function fetchOgImage(url) {
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
   const html = await res.text();
   const match = html.match(META_IMAGE_RE);
-  return match ? match[1] : null;
+  // Posts without a picture get Substack's generic subscribe card; skip it so
+  // the site shows the Source Code logo instead.
+  if (!match || match[1].includes("subscribe-card")) return null;
+  return match[1];
 }
 
 async function main() {
